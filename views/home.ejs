@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <a href="/logout">Logout</a>
+    <a href="/index">Feed</a>
+
+    <h1>Welcome <%= user.username %> 🔥 </h1>
+    <p>You can create a post!</p>
+
+    <form action="/post" method="post">
+        <textarea name="content" placeholder="whats on your mind?" id="" cols="40" rows="5">
+    </textarea> <br>
+        <button> Create New Post</button>
+    </form>
+
+
+    <div class="posts">
+
+        <% if(user && user.posts.length > 0){%>
+            <% user.posts.forEach((items) => {%>
+                <div class="postContainer">
+                    <h2>@<%= user.username %></h2>
+                    <p><%= items.content %></p>
+                    <div class="box">
+                        <span class="like">Like 👍</span>
+                        <span class="delete">Delete ❌</span>
+                    </div>
+                </div>
+            <% })%>
+        <% }else{%>
+            <h2>No Post Yet!</h2>
+        <% }%>
+        
+    </div>
+
+
+</body>
+
+</html>
+
+

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+
+        .container1{
+            height: 100vh;
+            display: flex;
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="/login"> Go To Login </a>
+    <h1>All Posts</h1> 
+
+    <div class="container1">
+        <% if(allPost.length > 0){ %>
+        <% allPost.forEach((items) => { %>
+            <div class="box1">
+                <h3>@<%= items.user.username %></h3> 
+                <p><%= items.content %></p>
+            </div>
+        <% }) %>
+    <% }else{ %>
+        <h2>No Post Avaible</h2>
+    <% } %>
+    
+    </div>
+</body>
+</html>
